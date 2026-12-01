@@ -8,7 +8,7 @@
 % ====================
 % Packages
 % ====================
-\usepackage[size=custom, width=120, height=80, scale=1.1]{beamerposter}
+\usepackage[size=custom, width=140, height=90, scale=1.2375]{beamerposter}
 \usetheme{gemini}
 \usecolortheme{cam}
 \usepackage{graphicx}
@@ -48,7 +48,7 @@
 % QR code with an icon and label underneath: {icon}{label}{url}{short url}
 \newcommand{\qrpanel}[4]{%
   \begin{minipage}[t]{0.32\linewidth}\centering
-    \qrcode[height=4.4cm]{#3}\\[0.6ex]
+    \qrcode[height=4.95cm]{#3}\\[0.6ex]
     \raisebox{-0.25em}{\includegraphics[height=1.3em]{logos/icons/#1.pdf}}~\textbf{#2}\\[-0.2ex]
     {\scriptsize #4}
   \end{minipage}}
@@ -66,9 +66,9 @@
 % ====================
 % Title
 % ====================
-\title{{\fontsize{64pt}{76pt}\selectfont LFPformer: Geometry-Aware Self-Supervised Electrophysiology Representation Learning}}
+\title{{\fontsize{72pt}{85.5pt}\selectfont LFPformer: Geometry-Aware Self-Supervised Electrophysiology Representation Learning}}
 
-\author{{\fontsize{27pt}{32pt}\selectfont
+\author{{\fontsize{30.4pt}{36pt}\selectfont
   Subhrajit Dey\textsuperscript{1*},
   Ping-Jung Lu\textsuperscript{1*},
   Visweswar Sirish Parupudi\textsuperscript{1*},
@@ -80,7 +80,7 @@
   Saurabh Vyas\textsuperscript{4},
   Erdem Varol\textsuperscript{1,3}}}
 
-\institute{{\fontsize{23pt}{28pt}\selectfont
+\institute{{\fontsize{25.9pt}{31.5pt}\selectfont
   \textsuperscript{1}Department of Computer Science, New York University \quad
   \textsuperscript{2}Zuckerman Mind Brain Behavior Institute, Columbia University \\
   \textsuperscript{3}Neuroscience Institute, NYU Grossman School of Medicine \quad
@@ -101,8 +101,8 @@
 % ====================
 % Logos
 % ====================
-\logoleft{\includegraphics[height=5.5cm]{logos/NYU_neuroinfo_logo.png}}
-\logoright{\includegraphics[height=5.5cm]{logos/NYU_langone.png}}
+\logoleft{\includegraphics[height=6.2cm]{logos/NYU_neuroinfo_logo.png}}
+\logoright{\includegraphics[height=6.2cm]{logos/NYU_langone.png}}
 
 % ====================
 % Body
@@ -180,7 +180,7 @@
 
 \begin{block}{Brain Region Classification}
   \centering
-  \includegraphics[width=\linewidth]{figures/fig3a_region_classification.png}
+  \includegraphics[width=0.96\linewidth]{figures/fig3a_region_classification.png}
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}
@@ -191,7 +191,7 @@
 
 \begin{block}{Mice-to-Macaque Transfer}
   \centering
-  \includegraphics[width=\linewidth]{figures/supp_fig8ab_macaque.png}
+  \includegraphics[width=0.96\linewidth]{figures/supp_fig8ab_macaque.png}
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}
@@ -201,7 +201,7 @@
 
 \begin{block}{Embeddings Follow LFP Spectra}
   \centering
-  \includegraphics[width=0.9\linewidth]{figures/fig6_cca_spectra.png}
+  \includegraphics[width=0.87\linewidth]{figures/fig6_cca_spectra.png}
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}
@@ -217,7 +217,7 @@
 
 \begin{block}{Zero-Shot on a Chronic Implant}
   \centering
-  \includegraphics[width=\linewidth]{figures/supp_fig17_chronic_np2.png}
+  \includegraphics[width=0.96\linewidth]{figures/supp_fig17_chronic_np2.png}
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}

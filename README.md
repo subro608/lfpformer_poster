@@ -5,7 +5,7 @@ Poster for **LFPformer: Geometry-Aware Self-Supervised Electrophysiology Represe
 
 ![poster preview](poster_preview.png)
 
-- `poster.tex`: poster source (120 × 80 cm landscape, 4 columns)
+- `poster.tex`: poster source (140 × 90 cm landscape, NeurIPS 2026 main-conference size, 4 columns)
 - `poster.pdf`: compiled poster
 - `figures/`: figures cropped from the camera-ready paper (see `figures/README.md`)
 - `logos/`, `fonts/Roboto/`: logos and the bundled Roboto font (OFL)
