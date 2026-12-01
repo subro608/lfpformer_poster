@@ -124,17 +124,10 @@
 \end{block}
 
 \begin{block}{Method}
-  \centering
-  \includegraphics[width=0.8\linewidth]{figures/data.png}
-  \raggedright
-    \centering
-  \includegraphics[width=0.8\linewidth]{figures/model.png}
-  \raggedright
-  \centering
-  \includegraphics[width=0.8\linewidth]{figures/middle.png}
-  \raggedright
-  \centering
-  \includegraphics[width=0.5\linewidth]{figures/post.png}
+  {\centering
+  \includegraphics[width=0.72\linewidth]{figures/data.png}\par
+  \includegraphics[width=0.72\linewidth]{figures/model.png}\par
+  \includegraphics[width=0.72\linewidth]{figures/middle.png}\par}
   \raggedright
 
   \vspace{0.5ex}
@@ -151,7 +144,12 @@
     \item \CCF: histology coordinates (only used as oracle reference)
   \end{itemize}
 
-  \textbf{Read out} a mean and uncertainty per chunk (Gaussian NLL), \textbf{pool} per channel with weights $1/\hat\sigma^2$, and rigidly fit the known probe geometry (\textbf{Kabsch}); no test anatomy enters the fit.
+  \begin{minipage}[c]{0.36\linewidth}
+    \includegraphics[width=\linewidth]{figures/post.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.61\linewidth}\raggedright
+    \textbf{Read out} a mean and uncertainty per chunk (Gaussian NLL), \textbf{pool} per channel with weights $1/\hat\sigma^2$, and rigidly fit the known probe geometry (\textbf{Kabsch}); no test anatomy enters the fit.
+  \end{minipage}
 \end{block}
 
 \end{column}
@@ -162,7 +160,7 @@
 
 \begin{block}{3D Localization in Held-Out Mice}
   \centering
-  \includegraphics[width=0.92\linewidth]{figures/fig2ad_ibl_localization.png}
+  \includegraphics[width=0.88\linewidth]{figures/fig2ad_ibl_localization.png}
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}
@@ -170,6 +168,23 @@
     \item Adding micromanipulator coordinates: \textbf{710~µm} vs.\ 790~µm for the micromanipulator alone.
   \end{itemize}
 \end{block}
+
+\begin{block}{Brain Region Classification}
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig3a_region_classification.png}
+  \raggedright
+  \vspace{-1.5ex}
+  \begin{itemize}
+    \item New probe type (NeuroNexus, 7 held-out sessions): fine-tuned \CD{} \textbf{0.634~$\pm$~0.089} balanced acc.\ vs.\ \MD{} 0.606, AnyNet 0.550, ViT 0.527.
+    \item IBL-pretrained \CD{} beats Allen-pretrained \CD{} on Allen ($\dagger$).
+  \end{itemize}
+\end{block}
+
+\end{column}
+\separatorcolumn
+
+% ------------------------------------------------------------------ column 3
+\begin{column}{\colwidth}
 
 \begin{block}{Scaling Data, Decoders and Compute}
   \centering
@@ -181,26 +196,9 @@
   \end{itemize}
 \end{block}
 
-\end{column}
-\separatorcolumn
-
-% ------------------------------------------------------------------ column 3
-\begin{column}{\colwidth}
-
-\begin{block}{Brain Region Classification}
-  \centering
-  \includegraphics[width=0.96\linewidth]{figures/fig3a_region_classification.png}
-  \raggedright
-  \vspace{-1.5ex}
-  \begin{itemize}
-    \item New probe type (NeuroNexus, 7 held-out sessions): fine-tuned \CD{} \textbf{0.634~$\pm$~0.089} balanced acc.\ vs.\ \MD{} 0.606, AnyNet 0.550, ViT 0.527.
-    \item IBL-pretrained \CD{} beats Allen-pretrained \CD{} on Allen ($\dagger$).
-  \end{itemize}
-\end{block}
-
 \begin{block}{Mice-to-Macaque Transfer}
   \centering
-  \includegraphics[width=0.96\linewidth]{figures/supp_fig8ab_macaque.png}
+  \includegraphics[width=\linewidth]{figures/supp_fig8ab_macaque.png}
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}
@@ -210,7 +208,7 @@
 
 \begin{block}{Embeddings Follow LFP Spectra}
   \centering
-  \includegraphics[width=0.87\linewidth]{figures/fig6_cca_spectra.png}
+  \includegraphics[width=0.94\linewidth]{figures/fig6_cca_spectra.png}
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}
