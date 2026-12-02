@@ -44,6 +44,29 @@
   \end{beamercolorbox}}
 \setbeamercolor{takeaway}{fg=black,bg=nyupurple!8}
 
+% Tighter spacing around block titles (Gemini default: dp=2ex, 2ex after each block)
+\setbeamertemplate{block begin}
+{
+  \begin{beamercolorbox}[colsep*=0ex,dp=1.0ex,center]{block title}
+    \vskip0pt
+    \usebeamerfont{block title}\insertblocktitle
+    \vskip-1.25ex
+    \begin{beamercolorbox}[colsep=0.025ex]{block separator}\end{beamercolorbox}
+  \end{beamercolorbox}
+  {\parskip0pt\par}
+  \usebeamerfont{block body}
+  \vskip-0.5ex
+  \begin{beamercolorbox}[colsep*=0ex]{block body}
+  \justifying
+  \setlength{\parskip}{1ex}
+  \vskip-0.8ex
+}
+\setbeamertemplate{block end}
+{
+  \end{beamercolorbox}
+  \vskip0pt
+  \vspace*{0.4ex}
+}
 
 % QR code with an icon and label underneath: {icon}{label}{url}{short url}
 \newcommand{\qrpanel}[4]{%
@@ -123,35 +146,36 @@
   \textbf{Findings.} Embeddings organise by anatomy, beat supervised spectrogram models at 3D localization, transfer across labs, probes and species, and track regional LFP spectra.
 \end{block}
 
+\begin{block}{Dataset}
+  \centering
+  \includegraphics[width=1.0\linewidth]{figures/data.png}\par
+\end{block}
+
 \begin{block}{Method}
   \centering
-  \includegraphics[width=0.8\linewidth]{figures/data.png}
+  \includegraphics[width=1.0\linewidth]{figures/model.png}\par
   \raggedright
-    \centering
-  \includegraphics[width=0.8\linewidth]{figures/model.png}
-  \raggedright
-  \centering
-  \includegraphics[width=0.8\linewidth]{figures/middle.png}
-  \raggedright
-  \centering
-  \includegraphics[width=0.5\linewidth]{figures/post.png}
-  \raggedright
-
-  \vspace{0.5ex}
-  \textbf{Pretrain} on single-channel 3-s LFP chunks (IBL, Allen). Keep the wav2vec~2.0 objective (\MP) and add one spatial loss with target similarity $\exp(-d_{ij}^2/2\sigma^2)$, $\sigma=0.5$~mm:
+  {\small
+  \setlength{\abovedisplayskip}{0.3ex}\setlength{\belowdisplayskip}{0.3ex}%
+  Keep the wav2vec~2.0 objective (\MP) and add one spatial loss with target similarity $\exp(-d_{ij}^2/2\sigma^2)$, $\sigma=0.5$~mm:
   \[
     \mathcal{L}_{\text{pretrain}}
     = \underbrace{\mathcal{L}_{\text{contrast}} + 0.1\,\mathcal{L}_{\text{div}}}_{\text{MaskPred}}
     + \lambda_t\,\mathcal{L}_{\text{spatial}}
   \]
-  The variants differ only in where $d_{ij}$ comes from:
-  \begin{itemize}
+  \par}
+  \centering
+  \includegraphics[width=1.0\linewidth]{figures/middle.png}\par
+  \raggedright
+  {\small
+  \setbeamerfont{itemize/enumerate body}{size=\small}%
+  The variants differ only in where $d_{ij}$ comes from:\vspace{-0.8ex}
+  \begin{itemize}\setlength{\itemsep}{0.1ex}
     \item \CD: channel spacing on the probe itself
     \item \MD: insertion line from the micromanipulator log
     \item \CCF: histology coordinates (only used as oracle reference)
   \end{itemize}
-
-  \textbf{Read out} a mean and uncertainty per chunk (Gaussian NLL), \textbf{pool} per channel with weights $1/\hat\sigma^2$, and rigidly fit the known probe geometry (\textbf{Kabsch}); no test anatomy enters the fit.
+  \par}
 \end{block}
 
 \end{column}
@@ -160,9 +184,25 @@
 % ------------------------------------------------------------------ column 2
 \begin{column}{\colwidth}
 
+\begin{block}{Post Training}
+  \begin{minipage}[c]{0.56\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/post.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.42\linewidth}
+    \raggedright
+    \begin{itemize}
+      \item Read out a mean and uncertainty per chunk (Gaussian NLL)
+      \item Pool per channel, weighted by $1/\hat\sigma^2$
+      \item Rigidly fit the known probe geometry (Kabsch)
+      \item No test anatomy enters the fit
+    \end{itemize}
+  \end{minipage}
+\end{block}
+
 \begin{block}{3D Localization in Held-Out Mice}
   \centering
-  \includegraphics[width=0.92\linewidth]{figures/fig2ad_ibl_localization.png}
+  \includegraphics[width=0.60\linewidth]{figures/fig2ad_ibl_localization.png}\par
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}
@@ -173,7 +213,7 @@
 
 \begin{block}{Scaling Data, Decoders and Compute}
   \centering
-  \includegraphics[width=\linewidth]{figures/fig4_scaling.png}
+  \includegraphics[width=0.78\linewidth]{figures/fig4_scaling.png}\par
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}
