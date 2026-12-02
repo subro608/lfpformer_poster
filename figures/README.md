@@ -8,7 +8,8 @@ the vector page region rendered at 600 dpi.
 | File | Paper figure | On poster |
 |---|---|---|
 | `fig1_overview.png` | Fig. 1, method overview | yes (column 1) |
-| `fig2ad_ibl_localization.png` | Fig. 2a–d (panels e–h removed) | yes (column 2) |
+| `fig2ad_ibl_localization_poster.png` | Fig. 2a–d re-drawn for the poster (a \| b over d \| c, 32.9 × 19.5 cm, text 12.5–17 pt printed) from the camera-ready data and drawing code (`make_poster_fig2.py`, same final options; panel c and d numbers equal the paper) (2026-12-02) | yes (column 2) |
+| `fig2ad_ibl_localization.png` | Fig. 2a–d (panels e–h removed), paper crop | replaced by the poster re-draw |
 | `fig3a_region_classification.png` | Fig. 3a + legend (panel b ROC curves removed) | yes (column 3) |
 | `supp_fig8ab_macaque.png` | Supp. Fig. 8a–b (PCA panel c removed) | yes (column 3) |
 | `supp_fig17_chronic_np2.png` | Fig. 17 (App. M), zero-shot chronic Neuropixels 2.0 | yes (column 4) |
