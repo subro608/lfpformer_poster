@@ -9,7 +9,7 @@ Poster for **LFPformer: Geometry-Aware Self-Supervised Electrophysiology Represe
 - `poster.pdf`: compiled poster
 - `figures/`: figures cropped from the camera-ready paper (see `figures/README.md`)
 - `logos/`, `fonts/Roboto/`: logos and the bundled Roboto font (OFL)
-- `social/`: the media for the 7-tweet NeurIPS 2026 announcement thread, named by tweet number: three GIFs from the showcase animation, two poster figures (the zero-shot chronic figure and Fig. 3a), a project-page screenshot and the poster; not used by the LaTeX build
+- `social/`: the media for the 7-tweet NeurIPS 2026 announcement thread, named by tweet number: three GIFs from the showcase animation, the poster's zero-shot chronic figure, a transfer bar chart from the animation, a project-page screenshot and the poster; not used by the LaTeX build
 
 ## Build
 
