@@ -69,11 +69,19 @@
 }
 
 % QR code with an icon and label underneath: {icon}{label}{url}{short url}
+% (four panels per row, so labels are \small and short urls 14 pt)
 \newcommand{\qrpanel}[4]{%
-  \begin{minipage}[t]{0.32\linewidth}\centering
+  \begin{minipage}[t]{0.245\linewidth}\centering
     \qrcode[height=4.95cm]{#3}\\[0.6ex]
-    \raisebox{-0.25em}{\includegraphics[height=1.3em]{logos/icons/#1.pdf}}~\textbf{#2}\\[-0.2ex]
-    {\scriptsize #4}
+    {\small\raisebox{-0.25em}{\includegraphics[height=1.3em]{logos/icons/#1.pdf}}~\textbf{#2}}\\[-0.2ex]
+    {\fontsize{14pt}{16.8pt}\selectfont #4}
+  \end{minipage}}
+% Same, with a wordmark logo as the label: {logo file}{url}{short url}
+\newcommand{\qrlogopanel}[3]{%
+  \begin{minipage}[t]{0.245\linewidth}\centering
+    \qrcode[height=4.95cm]{#2}\\[0.6ex]
+    {\small\raisebox{-0.25em}{\includegraphics[height=1.3em]{#1}}}\\[-0.2ex]
+    {\fontsize{14pt}{16.8pt}\selectfont #3}
   \end{minipage}}
 
 % ====================
@@ -266,12 +274,12 @@
 
 \begin{block}{Zero-Shot on a Chronic Implant}
   \centering
-  \includegraphics[width=0.96\linewidth]{figures/supp_fig17_chronic_np2.png}
+  \includegraphics[width=\linewidth]{figures/chronic_gt_stages_M05.png}\par
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}
-    \item One mouse, five sessions over four months, new lab and probe type; IBL-trained model, nothing fit to this animal.
-    \item Predicted layout holds across hours and days (no histology, so consistency, not accuracy).
+    \item One mouse, five sessions from July to October, new lab and probe type; IBL-trained model, nothing fit to this animal.
+    \item CA1/CA3 sites are placed mostly in hippocampus; RSC sites rarely in cortex ($<$5\%), shifting toward thalamus in NREM (7\%~$\to$~28\%).
     \item Maze vs.\ home cage: \textbf{0.863~$\pm$~0.036} vs.\ 0.692 for an elapsed-time control.
   \end{itemize}
 \end{block}
@@ -288,7 +296,8 @@
   \centering
   \qrpanel{globe}{Website}{https://www.neuroinformaticslab.com/lfpformer}{neuroinformaticslab.com/lfpformer}\hfill
   \qrpanel{github}{GitHub}{https://github.com/neuroinfolab/LFPformer}{neuroinfolab/LFPformer}\hfill
-  \qrpanel{huggingface}{Hugging Face}{https://huggingface.co/Shubhronyu}{huggingface.co/Shubhronyu}
+  \qrpanel{huggingface}{Hugging Face}{https://huggingface.co/Shubhronyu}{huggingface.co/Shubhronyu}\hfill
+  \qrlogopanel{logos/amazon_science.pdf}{https://www.amazon.science/publications/lfpformer-geometry-aware-self-supervised-electrophysiology-representation-learning}{amazon.science}
 
   \vspace{1.2ex}
   \begin{minipage}[c]{0.30\linewidth}

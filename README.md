@@ -34,10 +34,11 @@ slightly, so check that no column runs into the footer.
 - Project page: https://www.neuroinformaticslab.com/lfpformer
 - Code: https://github.com/neuroinfolab/LFPformer
 - Pretrained Large encoders: https://huggingface.co/Shubhronyu
+- Paper on Amazon Science: https://www.amazon.science/publications/lfpformer-geometry-aware-self-supervised-electrophysiology-representation-learning
 
 ## Credits
 
 The layout uses the [Gemini](https://github.com/anishathalye/gemini) beamerposter theme
 (MIT, see `LICENSE.md`) with the NYU colour theme from the Lfp2vec NeurIPS 2025 poster.
 
-Icons in `logos/icons/`: GitHub mark and globe from [Octicons](https://github.com/primer/octicons) (MIT); the Hugging Face and Google Cloud logos are trademarks of their owners, used to point to those resources and to acknowledge funding.
+Icons in `logos/icons/`: GitHub mark and globe from [Octicons](https://github.com/primer/octicons) (MIT); the Hugging Face and Google Cloud logos are trademarks of their owners, used to point to those resources and to acknowledge funding. `logos/amazon_science.pdf` is the Amazon Science wordmark (converted from the amazon.science site header SVG), a trademark of its owner, used to point to the paper's Amazon Science page.

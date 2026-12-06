@@ -12,7 +12,8 @@ the vector page region rendered at 600 dpi.
 | `fig2ad_ibl_localization.png` | Fig. 2a–d (panels e–h removed), paper crop | replaced by the poster re-draw |
 | `fig3a_region_classification.png` | Fig. 3a + legend (panel b ROC curves removed) | yes (column 3) |
 | `supp_fig8ab_macaque.png` | Supp. Fig. 8a–b (PCA panel c removed) | yes (column 3) |
-| `supp_fig17_chronic_np2.png` | Fig. 17 (App. M), zero-shot chronic Neuropixels 2.0 | yes (column 4) |
+| `chronic_gt_stages_M05.png` | Zero-shot chronic Neuropixels 2.0, re-drawn for the poster from the same run as Fig. 17 (`make_chronic_gt_stages.py`, 2026-12-03; 32.9 × 26.7 cm printed). It shows the raw per-site readout (`pred_xyz_gauss`) with rows in true depth order, a ground-truth strip (the recording lab's RSC / CA1 / CA3 labels), task blocks and the lab's sleep scoring (2026-12-06) | yes (column 4) |
+| `supp_fig17_chronic_np2.png` | Fig. 17 (App. M), zero-shot chronic Neuropixels 2.0, paper crop. It shows the Kabsch output with a single-shank template, but this probe is the 4-shank NP 2.0 (NP2010) | replaced by `chronic_gt_stages_M05.png` |
 | `fig4_scaling.png` | Fig. 4, data / decoder / compute scaling | yes (column 2) |
 | `fig6_cca_spectra.png` | Fig. 6, embeddings vs. LFP spectra (CCA) | yes (column 3) |
 | `fig5_pretraining_predictions.png` | Fig. 5, predictions during pretraining | spare |
