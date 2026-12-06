@@ -147,11 +147,11 @@
 \begin{column}{\colwidth}
 
 \begin{block}{Overview}
-  \textbf{Question.} Can the \emph{acquisition geometry} of a recording (probe layout, insertion log) teach a foundation model where an LFP channel sits in the brain, with no histology during pretraining?
+  \textbf{Question.} Can a model learn where a recording channel sits in the brain from its LFP, if pretraining only knows the probe layout and the insertion record and never sees histology?
 
-  \textbf{Approach.} \LF{} adds one geometry-aware contrastive loss to audio-pretrained wav2vec~2.0: chunks recorded close together are pulled together, distant ones pushed apart.
+  \textbf{Approach.} \LF{} starts from wav2vec~2.0, a speech model, and adds one loss that gives recordings made close together in the brain similar embeddings and pushes distant ones apart.
 
-  \textbf{Findings.} Embeddings organise by anatomy, beat supervised spectrogram models at 3D localization, transfer across labs, probes and species, and track regional LFP spectra.
+  \textbf{Findings.} The embeddings organise by anatomy. They locate probes in 3D better than supervised spectrogram models, transfer to new labs, probe types and species, and follow regional LFP spectra.
 \end{block}
 
 \begin{block}{Dataset}
@@ -165,7 +165,7 @@
   \raggedright
   {\small
   \setlength{\abovedisplayskip}{0.3ex}\setlength{\belowdisplayskip}{0.3ex}%
-  Keep the wav2vec~2.0 objective (\MP) and add one spatial loss with target similarity $\exp(-d_{ij}^2/2\sigma^2)$, $\sigma=0.5$~mm:
+  We keep the wav2vec~2.0 objective (\MP) and add one spatial loss with target similarity $\exp(-d_{ij}^2/2\sigma^2)$, $\sigma=0.5$~mm:
   \[
     \mathcal{L}_{\text{pretrain}}
     = \underbrace{\mathcal{L}_{\text{contrast}} + 0.1\,\mathcal{L}_{\text{div}}}_{\text{MaskPred}}
@@ -177,11 +177,11 @@
   \raggedright
   {\small
   \setbeamerfont{itemize/enumerate body}{size=\small}%
-  The variants differ only in where $d_{ij}$ comes from:\vspace{-0.8ex}
+  The three variants differ only in how the distance $d_{ij}$ is measured:\vspace{-0.8ex}
   \begin{itemize}\setlength{\itemsep}{0.1ex}
-    \item \CD: channel spacing on the probe itself
-    \item \MD: insertion line from the micromanipulator log
-    \item \CCF: histology coordinates (only used as oracle reference)
+    \item \CD{} uses the spacing of channels on the probe
+    \item \MD{} uses the insertion track from the micromanipulator log
+    \item \CCF{} uses histology coordinates, as an oracle reference only
   \end{itemize}
   \par}
 \end{block}
@@ -200,10 +200,10 @@
   \begin{minipage}[c]{0.42\linewidth}
     \raggedright
     \begin{itemize}
-      \item Read out a mean and uncertainty per chunk (Gaussian NLL)
-      \item Pool per channel, weighted by $1/\hat\sigma^2$
-      \item Rigidly fit the known probe geometry (Kabsch)
-      \item No test anatomy enters the fit
+      \item Predict each chunk's position and its uncertainty
+      \item Combine each channel's chunks by confidence
+      \item Fit the known probe shape (Kabsch)
+      \item The test mouse's anatomy is never used
     \end{itemize}
   \end{minipage}
 \end{block}
@@ -214,8 +214,8 @@
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}
-    \item Frozen MaskPred+\MD{} encoder; per-probe 3D error over 118 probes: Transformer readout \textbf{1012~µm} vs.\ linear 1332, AnyNet 1484, ViT 1576~µm.
-    \item Adding micromanipulator coordinates: \textbf{710~µm} vs.\ 790~µm for the micromanipulator alone.
+    \item With the frozen MaskPred+\MD{} encoder and a Transformer readout, the average 3D error over 118 held-out probes is \textbf{1012~µm}, against 1484~µm for AnyNet and 1576~µm for ViT.
+    \item Adding the micromanipulator coordinates lowers the error to \textbf{710~µm}, below the 790~µm of the micromanipulator alone.
   \end{itemize}
 \end{block}
 
@@ -225,8 +225,8 @@
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}
-    \item New probe type (NeuroNexus, 7 held-out sessions): fine-tuned \CD{} \textbf{0.634~$\pm$~0.089} balanced acc.\ vs.\ \MD{} 0.606, AnyNet 0.550, ViT 0.527.
-    \item IBL-pretrained \CD{} beats Allen-pretrained \CD{} on Allen ($\dagger$).
+    \item On an unseen probe type (NeuroNexus, 7 held-out sessions), fine-tuned \CD{} reaches \textbf{0.634~$\pm$~0.089} balanced accuracy, ahead of \MD{} (0.606), AnyNet (0.550) and ViT (0.527).
+    \item \CD{} pretrained on IBL even beats \CD{} pretrained on Allen when tested on Allen ($\dagger$).
   \end{itemize}
 \end{block}
 
@@ -242,7 +242,7 @@
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}
-    \item Up to 58.88M chunks; base (95.1M) vs.\ large (317.5M) encoders. \MD{} and \CCF{} improve early then plateau; Transformer readouts narrow the gap, and larger encoders do not consistently help.
+    \item We pretrained base (95.1M) and large (317.5M) encoders on up to 58.88M chunks. \MD{} and \CCF{} improve early and then level off. Transformer readouts narrow the gap between the three spatial losses, and the larger encoder does not consistently help.
   \end{itemize}
 \end{block}
 
@@ -252,7 +252,7 @@
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}
-    \item Fine-tuned on monkey A, tested on monkey B: \MD{} \textbf{0.37~$\pm$~0.20} bal.\ acc.\ vs.\ ViT 0.26, Ridge 0.20 (2 animals).
+    \item Fine-tuned on one monkey and tested on the other, \MD{} reaches \textbf{0.37~$\pm$~0.20} balanced accuracy, against 0.26 for ViT and 0.20 for Ridge.
   \end{itemize}
 \end{block}
 
@@ -262,7 +262,7 @@
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}
-    \item CCA of frozen embeddings vs.\ per-channel log power spectra (39,615 channels). C1: low frequency vs.\ $>$200~Hz; C2: broadband; C3: high gamma.
+    \item We related the frozen embeddings to each channel's power spectrum with CCA (39,615 channels). The first component contrasts low frequencies with power above 200~Hz, the second follows broadband power and the third high gamma.
   \end{itemize}
 \end{block}
 
@@ -278,17 +278,17 @@
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}
-    \item One mouse, five sessions from July to October, new lab and probe type; IBL-trained model, nothing fit to this animal.
-    \item CA1/CA3 sites are placed mostly in hippocampus; RSC sites rarely in cortex ($<$5\%), shifting toward thalamus in NREM (7\%~$\to$~28\%).
-    \item Maze vs.\ home cage: \textbf{0.863~$\pm$~0.036} vs.\ 0.692 for an elapsed-time control.
+    \item One mouse from another lab, recorded on five days from July to October with a new probe type. The model saw only IBL data.
+    \item CA1 and CA3 sites land mostly in hippocampus. RSC sites rarely land in cortex and shift toward thalamus in NREM (7\%~$\to$~28\%).
+    \item The embeddings tell the maze from the home cage (\textbf{0.863~$\pm$~0.036}, against 0.692 for an elapsed-time control).
   \end{itemize}
 \end{block}
 
 \begin{block}{Conclusions and Limitations}
   \begin{itemize}
-    \item Acquisition geometry is a useful, histology-free training signal; \MD{} and \CD{} approach the \CCF{} oracle with Transformer readouts.
-    \item LFP features and insertion records are complementary.
-    \item Readouts still need anatomical labels; $\sim$0.7--1~mm error does not yet replace histology.
+    \item Probe layout and insertion records are a useful training signal that needs no histology. With Transformer readouts, \MD{} and \CD{} come close to the \CCF{} oracle.
+    \item LFP and insertion records complement each other.
+    \item The readouts still need anatomical labels, and errors of 0.7--1~mm are too large to replace histology.
   \end{itemize}
 \end{block}
 
