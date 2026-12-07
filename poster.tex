@@ -237,16 +237,6 @@
 % ------------------------------------------------------------------ column 3
 \begin{column}{\colwidth}
 
-\begin{block}{Scaling Data, Decoders and Compute}
-  \centering
-  \includegraphics[width=\linewidth]{figures/fig4_scaling.png}\par
-  \raggedright
-  \vspace{-1.5ex}
-  \begin{itemize}
-    \item We pretrained base (95.1M) and large (317.5M) encoders on up to 58.88M chunks. \MD{} and \CCF{} improve early and then level off. Transformer readouts narrow the gap between the three spatial losses, and the larger encoder does not consistently help.
-  \end{itemize}
-\end{block}
-
 \begin{block}{Mice-to-Macaque Transfer}
   \centering
   \includegraphics[width=\linewidth]{figures/supp_fig8ab_macaque.png}
@@ -257,13 +247,25 @@
   \end{itemize}
 \end{block}
 
-\begin{block}{Embeddings Follow LFP Spectra}
+\begin{block}{Zero-Shot on a Chronic Implant}
   \centering
-  \includegraphics[width=0.94\linewidth]{figures/fig6_cca_spectra.png}
+  \includegraphics[width=0.74\linewidth]{figures/chronic_gt_stages_M05.png}\par
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}
-    \item We related the frozen embeddings to each channel's power spectrum with CCA (39,615 channels). The first component contrasts low frequencies with power above 200~Hz, the second follows broadband power and the third high gamma.
+    \item One mouse recorded on five days from July to October. The model never saw this lab, animal or probe type in training.
+    \item CA1 and CA3 sites land mostly in hippocampus. RSC sites rarely land in cortex and shift toward thalamus in NREM (7\%~$\to$~28\%).
+    \item The embeddings tell the maze from the home cage (\textbf{0.863~$\pm$~0.036}, against 0.692 for an elapsed-time control).
+  \end{itemize}
+\end{block}
+
+\begin{block}{Scaling Data, Decoders and Compute}
+  \centering
+  \includegraphics[width=0.90\linewidth]{figures/fig4_scaling.png}\par
+  \raggedright
+  \vspace{-1.5ex}
+  \begin{itemize}
+    \item We pretrained base (95.1M) and large (317.5M) encoders on up to 58.88M chunks. \MD{} and \CCF{} improve early and then level off. Transformer readouts narrow the gap between the three spatial losses, and the larger encoder does not consistently help.
   \end{itemize}
 \end{block}
 
@@ -273,15 +275,13 @@
 % ------------------------------------------------------------------ column 4
 \begin{column}{\colwidth}
 
-\begin{block}{Zero-Shot on a Chronic Implant}
+\begin{block}{Interpretation of LFP Embeddings for LFP Spectra}
   \centering
-  \includegraphics[width=\linewidth]{figures/chronic_gt_stages_M05.png}\par
+  \includegraphics[width=\linewidth]{figures/fig6_cca_spectra.png}
   \raggedright
   \vspace{-1.5ex}
   \begin{itemize}
-    \item One mouse recorded on five days from July to October. The model never saw this lab, animal or probe type in training.
-    \item CA1 and CA3 sites land mostly in hippocampus. RSC sites rarely land in cortex and shift toward thalamus in NREM (7\%~$\to$~28\%).
-    \item The embeddings tell the maze from the home cage (\textbf{0.863~$\pm$~0.036}, against 0.692 for an elapsed-time control).
+    \item We related the frozen embeddings to each channel's power spectrum with CCA (39,615 channels). The first component contrasts low frequencies with power above 200~Hz, the second follows broadband power and the third high gamma.
   \end{itemize}
 \end{block}
 
