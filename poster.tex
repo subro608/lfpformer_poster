@@ -72,15 +72,15 @@
 % (four panels per row, so labels are \small and short urls 14 pt)
 \newcommand{\qrpanel}[4]{%
   \begin{minipage}[t]{0.245\linewidth}\centering
-    \qrcode[height=4.95cm]{#3}\\[0.6ex]
-    {\small\raisebox{-0.25em}{\includegraphics[height=1.3em]{logos/icons/#1.pdf}}~\textbf{#2}}\\[-0.2ex]
+    \qrcode[height=7.4cm]{#3}\\[0.6ex]
+    {\small\raisebox{-0.25em}{\includegraphics[height=1.3em]{logos/icons/#1.pdf}}~\textbf{#2}}\\[0.1ex]
     {\fontsize{14pt}{16.8pt}\selectfont #4}
   \end{minipage}}
 % Same, with a wordmark logo as the label: {logo file}{url}{short url}
 \newcommand{\qrlogopanel}[3]{%
   \begin{minipage}[t]{0.245\linewidth}\centering
-    \qrcode[height=4.95cm]{#2}\\[0.6ex]
-    {\small\raisebox{-0.25em}{\includegraphics[height=1.3em]{#1}}}\\[-0.2ex]
+    \qrcode[height=7.4cm]{#2}\\[0.6ex]
+    {\small\raisebox{-0.25em}{\includegraphics[height=1.3em]{#1}}}\\[0.1ex]
     {\fontsize{14pt}{16.8pt}\selectfont #3}
   \end{minipage}}
 
@@ -300,18 +300,18 @@
   \qrpanel{huggingface}{Hugging Face}{https://huggingface.co/Shubhronyu}{huggingface.co/Shubhronyu}\hfill
   \qrlogopanel{logos/amazon_science.pdf}{https://www.amazon.science/publications/lfpformer-geometry-aware-self-supervised-electrophysiology-representation-learning}{amazon.science}
 
-  \vspace{1.2ex}
-  \begin{minipage}[c]{0.30\linewidth}
+  \vspace{1.5ex}
+  \begin{minipage}[c]{0.36\linewidth}
     \includegraphics[width=\linewidth]{logos/icons/google_cloud.pdf}
   \end{minipage}\hfill
-  \begin{minipage}[c]{0.66\linewidth}
-    \raggedright\small
+  \begin{minipage}[c]{0.60\linewidth}
+    \raggedright
     We thank \textbf{Google Cloud} for \textbf{\$20K} in support through a Google Cloud Research Award (RD157).
   \end{minipage}
 
-  \vspace{1ex}
-  \raggedright\footnotesize
-  Also supported by NIMH R00MH128772, NINDS R00NS140554 and R01NS113782.
+  \vspace{1.2ex}
+  \raggedright\small
+  Also supported by NIMH R00MH128772, NINDS R00NS140554 and R01NS113782.\par\vspace{1ex}
   He et al., Lfp2vec, NeurIPS 2025 $\cdot$ Baevski et al., wav2vec 2.0, NeurIPS 2020 $\cdot$ IBL, Brain-Wide Map, Nature 2025 $\cdot$ Siegle et al., Nature 2021 $\cdot$ Kabsch, Acta Cryst.\ 1976 $\cdot$ Wang et al., bioRxiv 2025.
 \end{block}
 
